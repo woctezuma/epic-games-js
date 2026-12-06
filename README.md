@@ -1,12 +1,14 @@
 # Epic Games JS
 
 This repository contains Python code to retrieve data (JSON, JavaScript) from the Epic Games store (EGS).
+The downloaded webpack bundles are snapshots of the storefront frontend, useful for offline analysis, diffing, or archival.
 
 ![Cover][img-cover]
 
 ## Requirements
 
 - Install the latest version of [Python 3.X][python-download].
+- Install the dependencies with `pip install -r requirements.txt`.
 
 ## Usage
 
@@ -20,6 +22,14 @@ This repository contains Python code to retrieve data (JSON, JavaScript) from th
 
 ```bash
 python download.py
+```
+
+Both scripts read the base asset URL from the `WEBPACK_URL` environment variable, which defaults to the Epic Games store CDN.
+
+## Tests
+
+```bash
+python -m pytest
 ```
 
 <!-- Definitions -->
