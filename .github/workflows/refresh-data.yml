@@ -22,8 +22,6 @@ jobs:
 
       - run: ./download.sh
 
-      - run: python download.py
-
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Data: refresh JavaScript files"

@@ -4,27 +4,28 @@ from pathlib import Path
 
 import requests
 
-DATA_FOLDER = "data/"
+DATA_FOLDER = os.environ.get("DATA_FOLDER", "data")
 DATA_FNAME = "loadable-stats.json"
 CHUNK_FIELD = "assetsByChunkName"
 JS_FILE_EXTENSION = ".js"
-WEBPACK_URL = os.environ.get(
-    "WEBPACK_URL",
-    "https://static-assets-prod.epicgames.com/epic-store/static/webpack/",
+DEFAULT_WEBPACK_URL = (
+    "https://static-assets-prod.epicgames.com/epic-store/static/webpack/"
 )
+WEBPACK_URL = os.environ.get("WEBPACK_URL") or DEFAULT_WEBPACK_URL
+WEBPACK_URL = f"{WEBPACK_URL.rstrip('/')}/"
 TIMEOUT_IN_SECONDS = 30
 
 
-def load_json(fname: str) -> dict:
+def load_json(fname: str | Path) -> dict:
     with Path(fname).open(encoding="utf8") as f:
         return json.load(f)
 
 
-def save_text(text: str, fname: str) -> None:
+def save_text(text: str, fname: str | Path) -> None:
     Path(fname).write_text(text, encoding="utf8")
 
 
-def download_asset(asset_fname: str, fname: str) -> None:
+def download_asset(asset_fname: str, fname: str | Path) -> None:
     r = requests.get(f"{WEBPACK_URL}{asset_fname}", timeout=TIMEOUT_IN_SECONDS)
     r.raise_for_status()
 
@@ -43,12 +44,12 @@ def download_all_the_assets(data_chunks: dict[str, list[str]]) -> None:
                 )
             download_asset(
                 asset_fname=js_assets[0],
-                fname=f"{DATA_FOLDER}{chunk_name}{JS_FILE_EXTENSION}",
+                fname=Path(DATA_FOLDER) / f"{chunk_name}{JS_FILE_EXTENSION}",
             )
 
 
 def main() -> None:
-    data = load_json(f"{DATA_FOLDER}{DATA_FNAME}")
+    data = load_json(Path(DATA_FOLDER) / DATA_FNAME)
     download_all_the_assets(data[CHUNK_FIELD])
 
 
