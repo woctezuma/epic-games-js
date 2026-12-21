@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt ruff==0.12.7
+
+      - run: python -m pytest
+
+      - run: python -m ruff check --target-version py312 --select ALL --ignore D,INP001,T201 download.py test_download.py
+
+      - run: python -m ruff format --check download.py test_download.py
+
+      - run: bash -n download.sh

@@ -12,19 +12,15 @@ The downloaded webpack bundles are snapshots of the storefront frontend, useful 
 
 ## Usage
 
-- Run the following script to download the JSON file `loadable-stats.json`:
+Run the following script to download `loadable-stats.json` and its linked JavaScript files:
 
 ```bash
 ./download.sh
 ```
 
-- Then run the following script to download the linked JavaScript files:
+The script builds a complete snapshot in a staging directory and replaces `data/` only after every download succeeds. Failed refreshes leave the existing snapshot untouched, and successful refreshes remove files for chunks that are no longer present.
 
-```bash
-python download.py
-```
-
-Both scripts read the base asset URL from the `WEBPACK_URL` environment variable, which defaults to the Epic Games store CDN.
+The download scripts read the base asset URL from the `WEBPACK_URL` environment variable, which defaults to the Epic Games store CDN.
 
 ## Tests
 
